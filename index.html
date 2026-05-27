@@ -1,0 +1,494 @@
+<style>
+:root {
+    --wiki-main-color: #5e5e5e; 
+    --wiki-text-color: #ffffff;
+    --wiki-link-color: #0275d8;
+    --wiki-border-color: #ddd;
+    --wiki-bg-gray: #eee;
+    --wiki-max-width: 700px;
+    --wiki-font-size: 15px;
+    --wiki-line-height: 1.5;
+}
+
+#wikiwrap {
+    --wiki-main-color: #5e5e5e; 
+}
+
+.wiki-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.wiki-main-table {
+    order: 1;
+}
+
+.wiki-index {
+    order: 2;
+}
+
+@media (min-width: 768px) {
+    .wiki-container {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .wiki-index {
+        order: 1;
+        flex: 0 0 250px;
+        top: 20px;
+    }
+
+    .wiki-main-table {
+        order: 2;
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+#wikiwrap {
+    font-family: "Pretendard JP Variable", "Pretendard JP", "Pretendard", Pretendard, 
+                 -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", 
+                 "Segoe UI", "Hiragino Sans", "Apple SD Gothic Neo", Meiryo, 
+                 "Noto Sans JP", "Noto Sans KR", "Malgun Gothic", Osaka, 
+                 "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+    box-sizing: border-box;
+    font-size: var(--wiki-font-size);
+    line-height: var(--wiki-line-height);
+    max-width: var(--wiki-max-width);
+    margin: 0 auto;
+}
+
+#wikiwrap a,
+.text1 a,
+.wiki-category a,
+.wiki-index a {
+    color: var(--wiki-link-color);
+    text-decoration: none;
+}
+
+#wikiwrap a::before,
+#wikiwrap a::after,
+.text1 a::before,
+.wiki-category a::before,
+.wiki-index a::before {
+    content: none !important;
+}
+
+.wiki-toggle-btn {
+    color: inherit !important;
+    text-decoration: none !important;
+    cursor: pointer;
+}
+
+.wiki-main-table {
+    border-collapse: collapse;
+    width: 100%;
+    border: 2px solid var(--wiki-main-color);
+    font-size: 0.96em;
+    line-height: var(--wiki-line-height);
+    margin: 20px 0 16px;
+}
+
+.wt-name {
+    padding: 5px 10px;
+    border: 2px solid var(--wiki-main-color);
+    text-align: center;
+    background-color: var(--wiki-main-color);
+    color: var(--wiki-text-color);
+}
+
+.wt-copyright {
+    padding: 5px 10px;
+    border: 1px solid var(--wiki-border-color);
+    text-align: center;
+    color: #000;
+}
+
+.wt-color {
+    width: 30%;
+    padding: 5px 10px;
+    border: 1px solid var(--wiki-border-color);
+    border-right: 1px solid var(--wiki-border-color);
+    border-bottom: 1px solid var(--wiki-border-color);
+    text-align: center;
+    background-color: var(--wiki-main-color);
+    color: var(--wiki-text-color);
+}
+
+.wt-detail {
+    padding: 5px 10px;
+    border: 1px solid var(--wiki-border-color);
+    border-bottom: 1px solid var(--wiki-border-color);
+    text-align: left;
+    color: #000;
+}
+
+.wiki-main-table tr:last-child > td {
+    border-bottom: none;
+}
+
+summary {
+    list-style-type: none;
+    opacity: 0.5;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+details[open] summary {
+    opacity: 1;
+}
+
+.wiki-h1-icon ion-icon,
+.wiki-h2-icon ion-icon,
+.wiki-h3-icon ion-icon {
+    transition: transform 0.3s ease;
+    transform: rotate(-90deg);
+}
+
+details[open] .wiki-h1-icon ion-icon,
+details[open] .wiki-h2-icon ion-icon,
+details[open] .wiki-h3-icon ion-icon {
+    transform: rotate(0deg);
+}
+
+.text1 {
+    font-size: var(--wiki-font-size);
+    line-height: var(--wiki-line-height);
+}
+
+.wiki-category {
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: normal;
+    line-height: var(--wiki-line-height);
+    margin: 0 0 1em;
+    padding: 0.2rem 0.5rem;
+}
+
+.wiki-h1 {
+    font-size: 1.8em;
+    border-bottom: 1px solid #ccc;
+    margin: 1.2em 0 0.7em;
+    padding-bottom: 5px;
+    font-weight: bold;
+}
+
+.wiki-h2 {
+    font-size: 1.6em;
+    border-bottom: 1px solid #ccc;
+    margin: 1.2em 0 0.7em;
+    padding-bottom: 5px;
+    font-weight: bold;
+}
+
+.wiki-h3 {
+    font-size: 1.4em;
+    border-bottom: 1px solid #ccc;
+    margin: 1.2em 0 0.7em;
+    padding-bottom: 5px;
+    font-weight: bold;
+}
+
+.wiki-h1-icon,
+.wiki-h2-icon,
+.wiki-h3-icon {
+    color: #666;
+    float: left;
+    font-weight: 400;
+    line-height: 1em;
+    text-align: center;
+    width: 0.9em;
+    margin-right: 0.4em;
+    margin-top: 0.2em;
+}
+
+.wiki-index {
+    border-collapse: collapse;
+    width: auto;
+    max-width: 250px;
+    border: 1px solid #ccc;
+    margin: 0 0 20px 5px;
+    line-height: 1.8;
+}
+
+.wiki-quote {
+    border-collapse: collapse;
+    width: auto;
+    height: auto;
+    margin: 1em 0;
+}
+
+.wiki-quote td {
+    width: 100%;
+    border: 2px dashed #ccc;
+    border-left: 5px solid var(--wiki-main-color);
+    background: var(--wiki-bg-gray);
+    padding: 1em;
+    line-height: 1.6;
+}
+
+.wiki-quote hr {
+    border: 0;
+    border-top: 1px solid #ccc;
+    margin: 0.5em 0;
+}
+
+.wiki-footnote {
+    border-top: 1px solid #777;
+    margin: 1.5em 0;
+    padding: 0.5em 0;
+    font-size: 0.9em;
+}
+.wiki-footnote p {
+    margin: 5px 0;
+}
+
+.wikigreenicon {
+    background: green;
+    color: white;
+    padding: 0 0.08em;
+    font-size: var(--wiki-font-size);
+    vertical-align: middle;
+}
+
+.wikigreentext {
+    color: green;
+    vertical-align: middle;
+    font-size: var(--wiki-font-size);
+    line-height: var(--wiki-line-height);
+}
+
+.wikigreen:hover {
+    text-decoration: underline;
+    text-decoration-color: green;
+}
+
+.wiki-img-sing {
+    width: 100%;
+    margin: 1em 0;
+    border-collapse: collapse;
+    line-height: 0;
+}
+
+.wiki-img-sing td {
+    padding: 0;
+    border: 2px solid var(--wiki-main-color);
+}
+
+.wiki-img-sing img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.wiki-img-sing iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 0;
+    box-shadow: none;
+}
+.wiki-img-sing iframe[src*="youtube.com"] {
+    border-radius: 0 !important;
+}
+.wiki-fn-link {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    text-decoration: none !important;
+}
+.wiki-fn-tooltip {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 8px 12px;
+    width: max-content;
+    max-width: 250px;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: left;
+    white-space: normal;
+    margin-bottom: 8px; 
+    
+    font-size: calc(var(--wiki-font-size) * 0.9);
+    line-height: var(--wiki-line-height);
+    font-weight: normal !important;
+}
+
+.wiki-fn-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: #ccc transparent transparent transparent; 
+}
+
+@media (min-width: 768px) {
+    .wiki-fn-link:hover .wiki-fn-tooltip {
+        display: block;
+    }
+}
+
+.wiki-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.3);
+    z-index: 99998;
+}
+.wiki-modal-overlay.active {
+    display: block;
+}
+.wiki-modal-box {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 15px;
+    width: 80%;
+    max-width: 300px;
+    z-index: 99999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    
+    font-size: calc(var(--wiki-font-size) * 0.9);
+    line-height: var(--wiki-line-height);
+    font-weight: normal !important;
+}
+</style>
+<div id="wikiwrap">
+  
+      <div style="margin-bottom: 1.5rem;">
+        <h1 style="font-size: 2.25rem; font-weight: 700; line-height: 1; margin: 0;">-</h1>
+        <p style="font-size: .9rem; margin: .5rem 0 0; color: rgb(85, 85, 85);">최근 수정 시각: <time>2026-05-27 19:32:33</time></p>
+      </div>
+  <div class="wiki-category" style="display: flex; align-items: center; flex-wrap: wrap;">분류:&nbsp; <span style="color: #0275d8">Fearless｜?급｜크리처형 빌런</span></div>
+  
+  <div class="wiki-container">
+    <table class="wiki-main-table">
+      <tbody>
+        <tr>
+          <td class="wt-name" colspan="2">
+            <b><span style="font-size: 20px;">-</span></b><br />
+            <b><span style="font-size: 13px; line-height: 180%;"><ruby>空欄<rt></rt></ruby> ｜ Void</span></b>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" style="padding: 0; border: 2px solid var(--wiki-main-color); border-bottom: var(--wiki-border-color);">
+            <div style="text-align: center;">
+              <img src="https://imgur.com/xm6nHNM.png" width="100%" style="display:block;" />
+            </div>
+          </td>
+        </tr>
+        
+        <tr><td class="wt-color">출생</td><td class="wt-detail">미상</td></tr>
+<tr><td class="wt-color">국적</td><td class="wt-detail">미상</td></tr>
+<tr><td class="wt-color">소속</td><td class="wt-detail">Fearless 지부장실</td></tr>
+<tr><td class="wt-color">코드네임</td><td class="wt-detail">보이드 (Void)</td></tr>
+<tr><td class="wt-color">신체</td><td class="wt-detail">190cm｜87kg｜?형｜290mm</td></tr>
+<tr><td class="wt-color">가족</td><td class="wt-detail">미상</td></tr>
+<tr><td class="wt-color">종교</td><td class="wt-detail">미상</td></tr>
+
+      </tbody>
+    </table>
+    
+        <table class="wiki-index">
+        <tbody>
+        <tr style="padding: 0 20px;">
+        <td style="width: 100%; margin-left: 5px; padding: 12px 20px 18px 20px; font-size: .95rem; line-height: 1.5; position: relative;">
+        <div onclick="(function(header){var body=header.closest('td').querySelector('.wiki-index-body');var btn=header.querySelector('button');var isOpen=body.style.display!=='none';body.style.display=isOpen?'none':'block';if(btn)btn.style.transform=isOpen?'rotate(90deg)':'rotate(0deg)';})(this)" style="display: flex; align-items: center; justify-content: space-between; margin-left: -5px; margin-bottom: 4px; cursor: pointer;" title="접기/펼치기">
+        <div><a name="목차"></a><span style="font-size: 1.25em;">목차</span></div>
+        <button style="background:none;border:none;cursor:pointer;padding:2px 4px;color:#555;transition:transform 0.25s ease;display:flex;align-items:center;"><ion-icon name="chevron-down-outline" style="font-size:1.4em;"></ion-icon></button>
+        </div>
+        <div class="wiki-index-body">
+        <a style="padding-left: 0px;" href="#목차1-">1.</a> 개요<br />
+<a style="padding-left: 0px;" href="#목차2-">2.</a> 외형<br />
+<a style="padding-left: 0px;" href="#목차3-">3.</a> 능력<br />
+<a style="padding-left: 20px;" href="#목차3-1">3.1</a> 능력 특징<br />
+<a style="padding-left: 20px;" href="#목차3-2">3.2</a> 궁합 및 상성<br />
+<a style="padding-left: 40px;" href="#목차3-2-1">3.2.1</a> 기존 센티넬 및 가이드<br />
+<a style="padding-left: 40px;" href="#목차3-2-2">3.2.2</a> 장기전 및 단기전<br />
+<a style="padding-left: 0px;" href="#목차4-">4.</a> 성격<br />
+<a style="padding-left: 20px;" href="#목차4-1">4.1</a> 기본 성향<br />
+<a style="padding-left: 20px;" href="#목차4-2">4.2</a> 태도<br />
+
+        </div>
+        </td></tr></tbody></table>
+  </div>
+  <details open><summary class="text1"><h2 class="wiki-h1"><span style="float: right; color: var(--wiki-link-color); font-size: 0.85rem; margin-top: 0.2em; cursor: pointer; text-decoration: none !important;">[편집]</span><span class="wiki-h1-icon"><ion-icon name="chevron-down-outline"></ion-icon></span> <a name="목차1-"></a><a href="#목차">1.</a> 개요</h2></summary>
+<p class="text1"><p data-path-to-node="6">인간이 아닌, <span style="color: rgb(2, 121, 217);">게이트</span>를 통해 출현<a name="돌아가기1"></a><a href="#각주1" class="wiki-fn-link" onclick="openWikiModal(event, this)"><sup>[1]</sup><span class="wiki-fn-tooltip"><span style="color: var(--wiki-link-color);">[1]</span> <span style="color: #333;">게이트에서 출현한 인외의 존재이기에 능력의 발현 조건이나 범위, 작동 원리를 파악하기조차 어려우며, 현재 Fearless 내부에서도 그의 존재를 인지하고 있는 이는 극히 소수에 불과하다. 그의 존재나 능력은 단순히 ‘강하다’거나 ‘위험하다’는 인간 측의 규격화된 언어로 설명할 수 있는 영역이 아니며, 애초에 기존의 규칙 내에서 비교와 분석의 대상이 되지 않는 불가해의 재앙으로 분류된다.</span></span></a>한 정체불명의 <a href="https://namu.wiki/w/%EC%9D%B8%EC%99%B8" target="_blank">인외</a>(人外) 존재.</p><p data-path-to-node="6">본래 이름이라는 개념 자체가 존재하지 않아 비어있다는 의미의 한자 공(空)을 따와 지부 내에서는 편의상 '공란'이라는 가칭으로 통칭된다.</p><p data-path-to-node="7"></p></p>
+</details>
+<details open><summary class="text1"><h2 class="wiki-h1"><span style="float: right; color: var(--wiki-link-color); font-size: 0.85rem; margin-top: 0.2em; cursor: pointer; text-decoration: none !important;">[편집]</span><span class="wiki-h1-icon"><ion-icon name="chevron-down-outline"></ion-icon></span> <a name="목차2-"></a><a href="#목차">2.</a> 외형</h2></summary>
+<p class="text1"><p data-path-to-node="11">전체적으로 인류의 유전자 지도에서는 나올 수 없는, 기괴하면서도 비현실적인 인상을 남기는 외형을 지니고 있다. 이마를 가볍게 덮는 길이의 앞머리와 제멋대로 사방으로 뻗쳐 있는 순백의 머리카락이 특징. 정돈이라는 개념과는 한참 거리가 멀어 보이지만, 그 특유의 거칠고 자유분방한 기운 자체가 오히려 타인의 시선을 강렬하게 끄는 묘한 매력이 있다. 특히 전장의 조명이나 빛을 받을 때마다 머리카락이 눈(雪)처럼 하얗게 반사되어 비현실적인 독특한 분위기를 자아낸다.</p><p data-path-to-node="12">가장 이질적인 부위는 단연 눈이다. 안광이 느껴지지 않는 검은색 공막 위에 하얀 홍채와 동공이 뚜렷하게 자리 잡은 역안(逆眼)의 소유자다. 마치 깊은 밤하늘에 떠 있는 만월을 눈동자 안에 그대로 옮겨 담은 듯한 형태를 띠고 있는데, 어둠 속에서 특히 더 도드라지기 때문에 그와 시선이 마주치는 것만으로도 온몸이 얼어붙는 듯한 기묘함을 느끼게 된다. 여기에 길고 하얀 속눈썹이 눈가를 덮고 있어 특유의 이질적인 아름다움을 한층 더 강조한다.</p><p data-path-to-node="13">날카롭게 위로 치켜올라간 눈매와 백지처럼 새하얀 피부는 흡사 시체를 연상시킬 정도로 창백하다. 이 때문에 입을 다물고 웃지 않고 있을 때는 보는 이의 숨을 턱 막히게 할 만큼 냉랭하고 위압적인 첫인상을 준다. 하지만 감정이 격해지거나 입을 열 때 드러나는 <b data-path-to-node="13" data-index-in-node="143">뾰족한 송곳니</b>와 일반적인 인간보다 확연히 긴 혀는 그가 결코 인간의 범주에 속할 수 없는 괴이(怪異)라는 사실을 은근하면서도 확실하게 증명하는 요소다.</p><p data-path-to-node="14">190cm라는 압도적인 장신의 소유자로, 멀리서 보아도 서 있기만 해도 자연스럽게 시선이 위로 끌릴 만큼 다리가 길고 비율이 훌륭하다. 과도하게 벌크업 된 마초형 체형은 아니며, 전체적으로는 선이 길고 깔끔하게 떨어지는 슬렌더 실루엣에 속하지만 그 안에는 촘촘하게 단련된 압축형 근육을 지니고 있어 폭발적인 기동력을 자랑한다.</p></p>
+</details>
+<details open><summary class="text1"><h2 class="wiki-h1"><span style="float: right; color: var(--wiki-link-color); font-size: 0.85rem; margin-top: 0.2em; cursor: pointer; text-decoration: none !important;">[편집]</span><span class="wiki-h1-icon"><ion-icon name="chevron-down-outline"></ion-icon></span> <a name="목차3-"></a><a href="#목차">3.</a> 능력</h2></summary>
+</details>
+<details open><summary class="text1"><h2 class="wiki-h2"><span style="float: right; color: var(--wiki-link-color); font-size: 0.85rem; margin-top: 0.2em; cursor: pointer; text-decoration: none !important;">[편집]</span><span class="wiki-h2-icon"><ion-icon name="chevron-down-outline"></ion-icon></span> <a name="목차3-1"></a><a href="#목차">3.1</a> 능력 특징</h2></summary>
+<p class="text1"><p data-path-to-node="18">존재의 의의와 세계의 인과(인과)를 통째로 소거하는, 절대적 허무의 발현.&nbsp;<span style="font-size: 0.95em;">그가 능력을 직관적으로 개방하여 '허무'를 온몸에 두르는 그 짧은 찰나, 공란을 둘러싼 일정 반경의 시공간은 이 세계에서 마치 ‘처음부터 존재하기를 그만둔 영역’처럼 기괴하게 변질된다. 이 능력의 가장 본질적이고도 공포스러운 지점은 화염이나 폭발처럼 가시적인 물리적 파괴를 행하거나, 공간 자체를 소멸시키는 차원의 능력이 아니라는 점이다. 'Veil of Nihility(허무의 장막)'는 장막 내부에 종속된 모든 대상의 </span><b data-path-to-node="6" data-index-in-node="236" style="font-size: 0.95em;">의미·인식·개념 자체를 완벽하게 가려버리고 차단하는 인지적 장막</b><span style="font-size: 0.95em;">에 가깝다. 이 장막을 외부에서 관찰할 경우, 마치 밤하늘의 짙은 먹구름에 달이 가려진 것처럼 보이는데, 이는 공간이 완전히 파괴되어 사라진 것이 아니라 분명히 그 자리에 존재해야 할 공간과 맥락이 인류가 '절대 닿을 수 없는 미지의 위치'로 밀려나 버린 듯한 지독한 이질감을 선사한다.</span></p><p data-path-to-node="7">장막의 내부로 초대되는 순간, 적들은 그 어떤 초상능력을 발휘하더라도 종국에는 자멸을 피할 수 없다. 장막 안에 갇힌 대상은 공란에게 직접적인 공격을 받아 신체가 찢겨 나가고 치명상을 입어도, <b data-path-to-node="7" data-index-in-node="108">뇌와 영혼이 ‘내가 지금 공격당했다’는 사실 자체를 인식하지 못하게 된다.</b> 무기를 쥐고 피를 흘리면서도 그것이 생존을 위협하는 위험 요소라는 감각을 완전히 상실해 버리는 것.</p><p data-path-to-node="8">비단 고통뿐만 아니라 전장의 소리와 빛, 격렬하게 타오르던 적대감과 전투 의지, 심지어 생명체라면 본능적으로 느껴야 할 죽음에 대한 공포조차도 이 허무의 늪 속으로 끝없이 가라앉아 흐릿하게 풍화되어 버린다. 장막 속에 갇힌 적들은 스스로가 여전히 치열하게 전장에서 전술을 펼치며 싸우고 있다고 굳게 착각하지만, 실상은 이미 세계의 인과적 맥락에서 완벽하게 이탈당해 혼자 허공을 휘젓고 있는 상태나 다름없다.</p><p data-path-to-node="9">결과적으로 장막이 완벽하게 가동되는 동안, 외부의 그 어떤 간섭이나 공격도 공란에게 닿지 않는 완벽한 무적 상태가 성립된다. 역으로 공란 본인 역시 상대를 말살하기 위해 굳이 힘을 들여 물리적인 공격을 가할 필요성조차 사라진다. 장막에 갇힌 피해자들은 그 안에서 생(生)의 감각과 자신이라는 존재 의의를 스스로 잃어버린 채, 아무런 저항도 하지 못하고 허무 속에서 영혼부터 차례로 무너져 내리기 때문이다. '강하다'거나 '위험한 빌런이다' 같은 규격화된 수치나 기존의 이능력 개념으로는 결코 설명할 수 없으며, 애초에 비교와 분석의 대상이 되지 않는 불가해의 영역이다.<a name="돌아가기2"></a><a href="#각주2" class="wiki-fn-link" onclick="openWikiModal(event, this)"><sup>[2]</sup><span class="wiki-fn-tooltip"><span style="color: var(--wiki-link-color);">[2]</span> <span style="color: #333;">그나마 불행 중 다행인 점은, 공란 본인이 딱히 인간이라는 종족 자체를 증오하거나 '반드시 처리해야 할 적'으로 인식하지 않는다는 사실이다.</span></span></a></p></p>
+</details>
+<details open><summary class="text1"><h2 class="wiki-h2"><span style="float: right; color: var(--wiki-link-color); font-size: 0.85rem; margin-top: 0.2em; cursor: pointer; text-decoration: none !important;">[편집]</span><span class="wiki-h2-icon"><ion-icon name="chevron-down-outline"></ion-icon></span> <a name="목차3-2"></a><a href="#목차">3.2</a> 궁합 및 상성</h2></summary>
+</details>
+<details open><summary class="text1"><h2 class="wiki-h3"><span style="float: right; color: var(--wiki-link-color); font-size: 0.85rem; margin-top: 0.2em; cursor: pointer; text-decoration: none !important;">[편집]</span><span class="wiki-h3-icon"><ion-icon name="chevron-down-outline"></ion-icon></span> <a name="목차3-2-1"></a><a href="#목차">3.2.1</a> 기존 센티넬 및 가이드</h2></summary>
+<p class="text1">기존의 역학 관계를 완벽하게 무시하는 무(無)의 능력이기 때문에, 상대의 파형을 읽거나 가이딩/가이딩 거부 등의 정신적 개입을 시도하는 모든 전술이 통하지 않는다. 특히 전투 시 아군의 완벽한 효율과 상태 정상화를 추구하는 실무형 가이드(백강우 등)나, 가이딩을 매개로 섬세하게 감각을 조율하는 가이드들에게는 상성상 최악을 넘어 재앙에 가깝다. 가이딩을 통해 회복해야 할 '부상'이나 '정신 오염'이라는 개념 자체를 뇌가 인식하지 못하게 만들기 때문에 가이드들의 개입 타이밍을 원천 차단해 버린다.</p>
+</details>
+<details open><summary class="text1"><h2 class="wiki-h3"><span style="float: right; color: var(--wiki-link-color); font-size: 0.85rem; margin-top: 0.2em; cursor: pointer; text-decoration: none !important;">[편집]</span><span class="wiki-h3-icon"><ion-icon name="chevron-down-outline"></ion-icon></span> <a name="목차3-2-2"></a><a href="#목차">3.2.2</a> 장기전 및 단기전</h2></summary>
+<p class="text1">전투가 길어질수록 장막 내부의 허무가 영혼까지 잠식해 들어가므로, 장기전 스타일의 센티넬이나 동료와의 유대감 및 감정적 안정감을 동력으로 삼는 센티넬들은 장막 안에서 자아가 먼저 붕괴할 위험이 매우 크다. 반대로 불필요한 감정적 교류 없이 오직 순간적인 고출력 폭격으로 결판을 내는 파괴형 센티넬의 경우, 장막의 인지 차단 효과가 발휘되기 전 아주 짧은 찰나에 장막 자체를 지워버릴 정도의 화력을 쏟아붓지 못한다면 똑같이 자멸의 길을 걷게 된다.</p>
+</details>
+<details open><summary class="text1"><h2 class="wiki-h1"><span style="float: right; color: var(--wiki-link-color); font-size: 0.85rem; margin-top: 0.2em; cursor: pointer; text-decoration: none !important;">[편집]</span><span class="wiki-h1-icon"><ion-icon name="chevron-down-outline"></ion-icon></span> <a name="목차4-"></a><a href="#목차">4.</a> 성격</h2></summary>
+</details>
+<details open><summary class="text1"><h2 class="wiki-h2"><span style="float: right; color: var(--wiki-link-color); font-size: 0.85rem; margin-top: 0.2em; cursor: pointer; text-decoration: none !important;">[편집]</span><span class="wiki-h2-icon"><ion-icon name="chevron-down-outline"></ion-icon></span> <a name="목차4-1"></a><a href="#목차">4.1</a> 기본 성향</h2></summary>
+<p class="text1">철저한 <b data-path-to-node="25" data-index-in-node="4">쾌락주의자</b>이며 귀찮은 일은 손톱만큼도 하기 싫어한다. 도덕적 의무나 규율, 사회적 규칙이라는 개념 자체가 아예 거세된 사람처럼 행동하며, 그 내면은 다섯 살짜리 어린아이의 유치함과 크게 다르지 않다.<div>자신을 대놓고 "이 몸"이라 칭하며 "하느냐", "하도다" 같은 기묘하게 고풍스러운 예스러운 말투를 사용하는데, 정작 알맹이는 극단적으로 단순하여 주변에서 조금만 칭찬을 해주면 금세 우쭐해져서 어깨를 으쓱거린다. 자신의 기분이나 욕구가 얼굴에 100% 그대로 드러나는 타입이라 애초에 표정 관리나 포커페이스에는 영 소질이 없다.</div></p>
+</details>
+<details open><summary class="text1"><h2 class="wiki-h2"><span style="float: right; color: var(--wiki-link-color); font-size: 0.85rem; margin-top: 0.2em; cursor: pointer; text-decoration: none !important;">[편집]</span><span class="wiki-h2-icon"><ion-icon name="chevron-down-outline"></ion-icon></span> <a name="목차4-2"></a><a href="#목차">4.2</a> 태도</h2></summary>
+<p class="text1"><p data-path-to-node="8">마음에 들지 않거나 귀찮은 상황이 생기면 곧바로 얼굴을 구기며 <b data-path-to-node="8" data-index-in-node="48">“아앙?”</b> 하고 눈을 부라리는 독특한 버릇이 있다. 이때 하얀 역안과 함께 날카로운 송곳니가 고스란히 노출되는데, 그 모습이 소름 끼치는 위협이라기보다는 어딘가 심술이 난 어린아이의 투정이나 떼쓰기를 연상시킨다.</p><p data-path-to-node="9">아직 언어 장벽이 있어 한국어를 제대로 읽거나 쓰지 못하는 상태인데, 이와 관련해 그를 전적으로 마크하고 있는 <b data-path-to-node="9" data-index-in-node="62">지부장 K와의 유명한 일화</b>가 하나 존재한다.<a name="돌아가기3"></a><a href="#각주3" class="wiki-fn-link" onclick="openWikiModal(event, this)"><sup>[3]</sup><span class="wiki-fn-tooltip"><span style="color: var(--wiki-link-color);">[3]</span> <span style="color: #333;">지부 내 직원들의 증언에 따르면, 공란은 자신의 이름인 한자 '空'이나 전속 담당자인 'K' 같은 아주 단순한 시각적 기호들만 간신히 인지하고 있는 수준이라고 한다. 이 때문에 K가 서류 업무를 보고 있으면 옆에서 방해를 하거나, K라는 글자가 보일 때마다 손가락으로 콕콕 찌르며 아는 척을 하는 초등학생 같은 면모를 자주 목격할 수 있다.</span></span></a> 한 번은 지부장 K가 공란에게 지부의 공식 보고서를 보라며 건네준 적이 있었는데, 당연히 까막눈이나 다름없던 공란은 보고서의 복잡한 텍스트를 읽는 대신 뜬금없이 가위를 찾아 들었다. 그리고는 서류를 슥슥 오려내더니, 보고서 곳곳에 적혀 있던 <b data-path-to-node="9" data-index-in-node="225">'K'라는 알파벳 글자들만 칼같이 전부 잘라내어</b> 지부장에게 내밀었다고.</p><p data-path-to-node="10">어떤 메시지나 악의가 담긴 협박 행위가 아니라, 정말 다섯 살 아이가 "여기 네 이름 있다!"라며 자랑스럽게 조각을 모아다 준 <b data-path-to-node="10" data-index-in-node="75">극도로 단순하고 순수한 행동</b>이었다. 이 황당하고 무해한 기행을 정면으로 마주한 지부장 K는 화를 내지도, 그렇다고 칭찬을 하지도 못한 채 그저 이마를 짚고 깊은 한숨을 내쉬었다는 후문이 파다하다.</p><p data-path-to-node="11">몸에 달라붙거나 무언가 자신을 구속하고 죄는 느낌을 극도로 싫어하여 옷 스타일 역시 오직 '편안함'만을 최우선으로 여긴다. 본래는 목을 조이는 특유의 답답함이 싫어 한겨울에도 목티조차 입지 않으려 고집을 부렸으나, 게이트를 넘어와 조우한 한국의 무시무시한 겨울 추위 앞에서는 결국 자존심을 꺾고 굴복했다. 현재는 얼어 죽지 않기 위해 마지못해 목티를 껴입고 다니지만, 옷을 입을 때마다 목이 답답하다며 캑캑거리고 탐탁지 않은 기색을 온몸으로 뿜어내는 유치한 태도를 일관되게 유지하고 있다.</p></p>
+</details>
+
+
+            <div class="text1 wiki-footnote">
+                <p><a name="각주1"></a><a href="#돌아가기1">[1]</a> 게이트에서 출현한 인외의 존재이기에 능력의 발현 조건이나 범위, 작동 원리를 파악하기조차 어려우며, 현재 Fearless 내부에서도 그의 존재를 인지하고 있는 이는 극히 소수에 불과하다. 그의 존재나 능력은 단순히 ‘강하다’거나 ‘위험하다’는 인간 측의 규격화된 언어로 설명할 수 있는 영역이 아니며, 애초에 기존의 규칙 내에서 비교와 분석의 대상이 되지 않는 불가해의 재앙으로 분류된다.</p>
+<p><a name="각주2"></a><a href="#돌아가기2">[2]</a> 그나마 불행 중 다행인 점은, 공란 본인이 딱히 인간이라는 종족 자체를 증오하거나 '반드시 처리해야 할 적'으로 인식하지 않는다는 사실이다.</p>
+<p><a name="각주3"></a><a href="#돌아가기3">[3]</a> 지부 내 직원들의 증언에 따르면, 공란은 자신의 이름인 한자 '空'이나 전속 담당자인 'K' 같은 아주 단순한 시각적 기호들만 간신히 인지하고 있는 수준이라고 한다. 이 때문에 K가 서류 업무를 보고 있으면 옆에서 방해를 하거나, K라는 글자가 보일 때마다 손가락으로 콕콕 찌르며 아는 척을 하는 초등학생 같은 면모를 자주 목격할 수 있다.</p>
+
+            </div>
+            <script>
+            function openWikiModal(e, el) {
+                if (window.innerWidth >= 768) return; 
+                e.preventDefault(); 
+                const existingOverlay = document.getElementById('wiki-fn-overlay');
+                if (existingOverlay) existingOverlay.remove();
+                const tooltipContent = el.querySelector('.wiki-fn-tooltip').innerHTML;
+                const overlay = document.createElement('div');
+                overlay.id = 'wiki-fn-overlay';
+                overlay.className = 'wiki-modal-overlay active';
+                const modal = document.createElement('div');
+                modal.className = 'wiki-modal-box';
+                modal.innerHTML = tooltipContent;
+                overlay.appendChild(modal);
+                document.body.appendChild(overlay);
+                overlay.addEventListener('click', function(e) {
+                    if (e.target === overlay) {
+                        overlay.remove();
+                    }
+                });
+            }
+            </script>
+        </div>
